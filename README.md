@@ -154,3 +154,44 @@ Las restricciones garantizan la calidad e integridad de los datos.
 Proyecto Académico - Sistema de Gestión de Seguros Médicos SeguroVital
 
 Base de Datos Relacional desarrollada en SQL Server.
+
+
+=========================================================
+              DIAGRAMA ENTIDAD - RELACIÓN
+=========================================================
+
+    +----------------+       +----------------+
+    |   ASEGURADO    |       |     POLIZA     |
+    +----------------+       +----------------+
+    | PK IdAsegurado |       | PK IdPoliza    |
+    +----------------+       +----------------+
+            |                       |
+            |                       |
+            |      N : M            |
+            +----------+------------+
+                       |
+                       |
+          +--------------------------+
+          |   ASEGURADO_POLIZA       |
+          +--------------------------+
+          | PK,FK IdAsegurado        |
+          | PK,FK IdPoliza           |
+          | TipoAsegurado            |
+          +--------------------------+
+
+                       |
+                       |
+                       v
+
+    +----------------+       +----------------+
+    |    MEDICO      |       | RECLAMACION    |
+    +----------------+       +----------------+
+    | PK IdMedico    |------<| PK IdReclamacion
+    +----------------+       | FK IdAsegurado
+                             | FK IdPoliza
+                             | FK IdMedico
+                             | Monto
+                             | Estado
+                             +----------------+
+
+=========================================================
