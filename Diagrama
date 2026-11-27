@@ -1,0 +1,29 @@
+=========================================================
+               DIAGRAMA ENTIDAD-RELACIÓN
+=========================================================
+
+       [ASEGURADO]                      [POLIZA]
+       (ID_ASEGURADO) PK                (ID_POLIZA) PK
+             |                               |
+             |                               |
+             +-----------+       +-----------+
+                         |       |
+                  [ASEGURADO_POLIZA]
+                  (ID_ASEGURADO) PK, FK
+                  (ID_POLIZA)    PK, FK
+                         |
+                         |
+       [MEDICO]          |
+       (ID_MEDICO) PK    |
+             |           |
+             |           |
+             +-----------+
+                         |
+                         |
+                   [RECLAMACION]
+                   (ID_RECLAMACION) PK
+                   (ID_ASEGURADO)   FK
+                   (ID_POLIZA)      FK
+                   (ID_MEDICO)      FK (Opcional)
+
+=========================================================
